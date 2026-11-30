@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHT MODE (Default)
+   Premium studio-white palette with strategic purple accents
+   ═══════════════════════════════════════════════════════════ */
+:root,
+html,
+html[data-theme="light"] {
+  --bg-primary: #F8F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2EEF9;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-drawer: #FFFFFF;
+  --text-drawer: #120921;
+  --text-primary: #120921;
+  --text-secondary: #473D60;
+  --text-muted: #72688E;
+  --accent-primary: #7C3AED;
+  --accent-neon: #7C3AED;
+  --accent-soft: #6D28D9;
+  --accent-crimson: #860107;
+  --border-subtle: rgba(124, 58, 237, 0.12);
+  --border-strong: rgba(124, 58, 237, 0.26);
+  --pill-bg: #120921;
+  --pill-text: #FFFFFF;
+  --pill-hover-bg: #7C3AED;
+  --pill-hover-text: #FFFFFF;
+  --hero-grad-from: #120921;
+  --hero-grad-via: #6D28D9;
+  --hero-grad-to: #860107;
+  --card-shadow: 0 16px 48px -12px rgba(18, 9, 33, 0.08);
+  --grain-opacity: 0.015;
+  color-scheme: light;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DARK MODE (Toggle Override)
+   Deep obsidian palette with luminous purple accents
+   ═══════════════════════════════════════════════════════════ */
+html[data-theme="dark"] {
+  --bg-primary: #0A0812;
+  --bg-surface: #100D1B;
+  --bg-elevated: #161225;
+  --bg-glass: rgba(16, 13, 27, 0.82);
+  --bg-drawer: #F6F4FA;
+  --text-drawer: #120921;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B6AECE;
+  --text-muted: #7A7292;
+  --accent-primary: #7C3AED;
+  --accent-neon: #8B5CF6;
+  --accent-soft: #DDD6FE;
+  --accent-crimson: #860107;
+  --border-subtle: rgba(221, 214, 254, 0.09);
+  --border-strong: rgba(124, 58, 237, 0.28);
+  --pill-bg: #FFFFFF;
+  --pill-text: #0A0812;
+  --pill-hover-bg: #7C3AED;
+  --pill-hover-text: #FFFFFF;
+  --hero-grad-from: #FFFFFF;
+  --hero-grad-via: #DDD6FE;
+  --hero-grad-to: #7C3AED;
+  --card-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.65);
+  --grain-opacity: 0.035;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Subtle film grain inspired by studio tactile surfaces */
+.nf-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 95;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Signature Unseen-style vertical sans -> italic serif flip on nav links */
+.nf-nav-flip {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.45em;
+  align-items: center;
+}
+
+.nf-nav-flip-primary,
+.nf-nav-flip-hover {
+  display: inline-block;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.nf-nav-flip-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(115%);
+  opacity: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+}
+
+.group:hover .nf-nav-flip-primary,
+.nf-nav-flip[data-active="true"] .nf-nav-flip-primary {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.group:hover .nf-nav-flip-hover,
+.nf-nav-flip[data-active="true"] .nf-nav-flip-hover {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Audio equalizer bars animation */
+@keyframes eqPulse {
+
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.nf-eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.42);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-neon);
+}
+
+/* Respect reduced motion across CSS */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nf-grain,
+  .nf-eq-bar,
+  .nf-cube {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Split-underline hover animation for ENTER WITHOUT AUDIO */
+.nf-split-btn {
+  overflow: hidden;
+  padding: 0 0 0.14rem;
+}
+
+.nf-split-btn span {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  width: 50%;
+  background: currentColor;
+  transition: transform 0.22s ease-out;
+}
+
+.nf-split-btn span:first-of-type {
+  left: 0;
+}
+
+.nf-split-btn span:last-of-type {
+  right: 0;
+}
+
+.nf-split-btn:hover span:first-of-type {
+  transform: translateX(-101%);
+}
+
+.nf-split-btn:hover span:last-of-type {
+  transform: translateX(101%);
+}
