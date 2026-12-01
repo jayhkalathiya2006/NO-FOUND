@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: 'NO FOUND',
   tagline:
     'AI Innovation | Digital Experiences | Software Engineering | Creative Technology',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://nofound.ai',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://nofound-my3q1bbyw-jay-f6ac.vercel.app',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'nofound2510@gmail.com',
   projectsEmail: process.env.NEXT_PUBLIC_PROJECTS_EMAIL || 'nofound2510@gmail.com',
   year: 2026,

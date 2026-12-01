@@ -1,27 +1,66 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/config';
+import { serviceCategories } from '@/data/services';
+import { projects } from '@/data/projects';
+import { differentiators } from '@/data/lab';
+
+const LAST_MODIFIED = new Date('2026-12-01T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.siteUrl.replace(/\/$/, '');
-  const now = new Date();
-  return [
+
+  const coreRoutes: MetadataRoute.Sitemap = [
     {
       url: `${base}/`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
+  ];
+
+  const serviceRoutes: MetadataRoute.Sitemap = serviceCategories.flatMap((cat) =>
+    cat.services.map((srv) => ({
+      url: `${base}/services/${srv.id}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+    }))
+  );
+
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${base}/projects/${project.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  const principleRoutes: MetadataRoute.Sitemap = differentiators.map((item) => ({
+    url: `${base}/principles/${item.index}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  const legalRoutes: MetadataRoute.Sitemap = [
     {
       url: `${base}/privacy`,
-      lastModified: now,
-      changeFrequency: 'monthly',
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${base}/terms`,
-      lastModified: now,
-      changeFrequency: 'monthly',
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
+  ];
+
+  return [
+    ...coreRoutes,
+    ...serviceRoutes,
+    ...projectRoutes,
+    ...principleRoutes,
+    ...legalRoutes,
   ];
 }

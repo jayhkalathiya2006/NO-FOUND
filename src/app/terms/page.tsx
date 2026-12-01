@@ -5,6 +5,12 @@ import { siteConfig } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description: 'Terms and conditions governing use of the NO FOUND® website.',
+  alternates: { canonical: '/terms' },
+  openGraph: {
+    title: 'Terms & Conditions | NO FOUND®',
+    description: 'Terms and conditions governing use of the NO FOUND® website.',
+    url: '/terms',
+  },
 };
 
 export default function TermsPage() {

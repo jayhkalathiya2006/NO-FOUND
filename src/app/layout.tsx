@@ -25,41 +25,73 @@ const monoFont = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_TITLE = 'NO FOUND® | AI Development, Software Engineering & Creative Technology';
+const SITE_DESCRIPTION =
+  'NO FOUND is an AI-first technology and creative studio building intelligent software, AI-powered applications, immersive digital experiences, and custom web and mobile solutions.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: 'NO FOUND® — AI Innovation, Digital Experiences & Creative Technology',
+    default: SITE_TITLE,
     template: '%s | NO FOUND®',
   },
-  description:
-    'NO FOUND is an AI-first technology and creative innovation studio building intelligent software, WebGL experiences, and enduring digital products.',
+  description: SITE_DESCRIPTION,
+  applicationName: siteConfig.shortName,
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  creator: siteConfig.brandName,
+  publisher: siteConfig.brandName,
   keywords: [
     'NO FOUND',
-    'AI Innovation Company',
-    'AI Application Development',
+    'NO FOUND AI Company',
+    'AI Development Company',
+    'Artificial Intelligence Solutions',
+    'Custom Software Development',
+    'Web Application Development',
+    'Mobile App Development',
     'Creative Technology Studio',
-    'Interactive 3D Websites',
-    'WebGL Experiences',
-    'Custom Software Engineering',
+    'UI/UX Design',
+    'Interactive Web Experiences',
+    'WebGL Development',
   ],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
-    title: 'NO FOUND® — We Build What’s Next',
-    description:
-      'Transforming ambitious ideas into intelligent digital products through artificial intelligence, engineering and creative innovation.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: SITE_TITLE,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NO FOUND® — AI Innovation & Creative Technology',
-    description:
-      'AI-first technology company crafting intelligent software, WebGL worlds, and interactive digital products.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/opengraph-image'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: ['/icon.svg'],
   },
 };
 
@@ -72,10 +104,14 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': `${siteConfig.siteUrl}/#organization`,
       name: siteConfig.brandName,
+      alternateName: siteConfig.shortName,
       url: siteConfig.siteUrl,
-      logo: `${siteConfig.siteUrl}/icon.svg`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteConfig.siteUrl}/images/logo.jpg`,
+      },
       description:
-        'AI-first innovation and creative technology company crafting intelligent software, WebGL experiences, and digital products.',
+        'AI-first technology and creative innovation studio building intelligent software, AI-powered applications, WebGL experiences, and custom web and mobile solutions.',
       email: siteConfig.contactEmail,
       sameAs: siteConfig.socials.map((s) => s.href),
       contactPoint: {
@@ -89,8 +125,23 @@ const jsonLd = {
       '@id': `${siteConfig.siteUrl}/#website`,
       url: siteConfig.siteUrl,
       name: siteConfig.brandName,
-      description: siteConfig.tagline,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en-US',
       publisher: {
+        '@id': `${siteConfig.siteUrl}/#organization`,
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteConfig.siteUrl}/#webpage`,
+      url: siteConfig.siteUrl,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en-US',
+      isPartOf: {
+        '@id': `${siteConfig.siteUrl}/#website`,
+      },
+      about: {
         '@id': `${siteConfig.siteUrl}/#organization`,
       },
     },

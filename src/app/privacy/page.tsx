@@ -5,6 +5,12 @@ import { siteConfig } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy for NO FOUND® digital experiences and inquiry submissions.',
+  alternates: { canonical: '/privacy' },
+  openGraph: {
+    title: 'Privacy Policy | NO FOUND®',
+    description: 'Privacy policy for NO FOUND® digital experiences and inquiry submissions.',
+    url: '/privacy',
+  },
 };
 
 export default function PrivacyPage() {
