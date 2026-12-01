@@ -208,11 +208,10 @@ export function ProjectsSection() {
                     soundEngine.playHover();
                   }}
                   onMouseLeave={() => setCursorMode('default')}
-                  className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-300 cursor-pointer flex items-start gap-1 ${
-                    active
+                  className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-300 cursor-pointer flex items-start gap-1 ${active
                       ? 'bg-(--pill-bg) text-(--pill-text) shadow-md'
                       : 'text-muted-foreground hover:text-(--text-primary)'
-                  }`}
+                    }`}
                 >
                   <span>{cat}</span>
                   <sup className="font-mono-tech text-[9px] opacity-65 top-0">
