@@ -96,7 +96,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>nofound2510@gmail.com</span>
-          <span>https://nofound-my3q1bbyw-jay-f6ac.vercel.app</span>
+          <span>https://nofound-jay-f6ac.vercel.app</span>
         </div>
       </div>
     ),
