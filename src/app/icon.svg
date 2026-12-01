@@ -1,7 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#08080B"/>
-  <circle cx="32" cy="32" r="22" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="102 12" stroke-linecap="round"/>
-  <path d="M16 48L48 16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M23 41V23L41 41V23" stroke="#C4B5FD" stroke-width="2.8" stroke-linecap="square"/>
-  <circle cx="48" cy="16" r="3" fill="#860107"/>
+  <defs>
+    <linearGradient id="nfGrad" x1="10" y1="14" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#D946EF"/>
+    </linearGradient>
+    <linearGradient id="nfRing" x1="6" y1="42" x2="58" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#C026D3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <!-- Circuit traces top-right -->
+  <path d="M36 25V19L41 14" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42.5" cy="12.5" r="2.3" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <path d="M40.5 27V21L47 14.5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="13" r="2.3" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <path d="M43 32L51 24" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52.5" cy="22.5" r="2.3" fill="#FFFFFF" stroke="#A855F7" stroke-width="1.8"/>
+  <!-- Bold rounded N mark -->
+  <path d="M18 46V20C18 18 20.5 17.5 22 19.5L40 44.5C41.5 46.5 44 46 44 44V26" stroke="url(#nfGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sweeping orbital ring -->
+  <path d="M10 38C8.5 42.5 19 43 33.5 38.5C48 34 57 26.5 54.5 22.5C53.2 20.5 49.5 20.5 45 21.8" stroke="url(#nfRing)" stroke-width="3.2" stroke-linecap="round"/>
 </svg>

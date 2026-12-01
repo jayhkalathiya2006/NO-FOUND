@@ -1,6 +1,7 @@
 'use client';
 
 import HelixRibbonHero from '@/components/hero/HelixRibbonHero';
+import { HeroSentinelEyes } from '@/components/hero/HeroSentinelEyes';
 import { siteConfig } from '@/lib/config';
 
 export function HeroSection() {
@@ -11,6 +12,7 @@ export function HeroSection() {
       name="NO FOUND"
       portrait="/helix/eyes-card.png"
       portraitAlt={`${siteConfig.brandName} brand mark`}
+      portraitNode={<HeroSentinelEyes />}
       brand={siteConfig.brandName}
       count=""
       bio="NO FOUND is an AI-first technology and creative innovation studio building intelligent software, WebGL experiences, and enduring digital products."

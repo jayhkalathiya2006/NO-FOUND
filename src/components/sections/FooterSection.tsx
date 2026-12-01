@@ -30,12 +30,14 @@ export function FooterSection() {
               >
                 {siteConfig.contactEmail}
               </a>
-              <a
-                href={`mailto:${siteConfig.projectsEmail}`}
-                className="block hover:text-(--accent-primary) transition-colors"
-              >
-                {siteConfig.projectsEmail}
-              </a>
+              {siteConfig.projectsEmail !== siteConfig.contactEmail && (
+                <a
+                  href={`mailto:${siteConfig.projectsEmail}`}
+                  className="block hover:text-(--accent-primary) transition-colors"
+                >
+                  {siteConfig.projectsEmail}
+                </a>
+              )}
             </div>
           </div>
 

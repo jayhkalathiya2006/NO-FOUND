@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDownRight } from 'lucide-react';
 import {
   projectCategories,
   projects,
@@ -171,17 +170,17 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-primary) overflow-x-clip"
+      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-border bg-background overflow-x-clip"
     >
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Centered Section Heading + Filter Bar */}
         <div className="text-center flex flex-col items-center mb-14 sm:mb-20">
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-(--accent-primary) mb-4">
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-ring mb-4">
             [ 03 / SELECTED PORTFOLIO ]
           </span>
           <h2 className="font-sans-display font-medium tracking-[-0.03em] text-[clamp(2.5rem,5.8vw,4.75rem)] leading-none text-(--text-primary) mb-7">
             Selected{' '}
-            <span className="font-serif-display italic font-light text-(--accent-primary)">
+            <span className="font-serif-display italic font-light text-ring">
               Projects
             </span>
           </h2>
@@ -190,7 +189,7 @@ export function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full p-1.5 border border-(--border-subtle) bg-(--bg-surface)/90 backdrop-blur-md shadow-sm"
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full p-1.5 border border-border bg-(--bg-surface)/90 backdrop-blur-md shadow-sm"
           >
             {projectCategories.map((cat) => {
               const active = activeCategory === cat;
@@ -212,7 +211,7 @@ export function ProjectsSection() {
                   className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-300 cursor-pointer flex items-start gap-1 ${
                     active
                       ? 'bg-(--pill-bg) text-(--pill-text) shadow-md'
-                      : 'text-(--text-secondary) hover:text-(--text-primary)'
+                      : 'text-muted-foreground hover:text-(--text-primary)'
                   }`}
                 >
                   <span>{cat}</span>
@@ -248,8 +247,7 @@ export function ProjectsSection() {
                     delay: idx * 0.04,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onClick={() => handleOpenProject(project)}
-                  className="group cursor-pointer flex flex-col"
+                  className="group flex flex-col"
                 >
                   {/* Tactile 3-Layer Glass Folder Stage */}
                   <div
@@ -302,35 +300,17 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Card Metadata & Bottom Divider Rule */}
-                  <div className="mt-4 pb-4 border-b border-(--border-subtle) group-hover:border-(--accent-primary) transition-colors duration-300">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="font-sans-display font-medium text-xl sm:text-2xl text-(--text-primary) group-hover:text-(--accent-primary) transition-colors">
-                          {project.name}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-(--text-muted) mt-0.5">
-                          {project.primaryCategory} · {project.subtitle}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleOpenProject(project);
-                        }}
-                        onMouseEnter={() => {
-                          setCursorMode('hide');
-                          soundEngine.playHover();
-                        }}
-                        onMouseLeave={() => setCursorMode('default')}
-                        aria-label={`View ${project.name} details`}
-                        className="mt-1 p-1.5 rounded-full text-(--text-primary) group-hover:text-(--accent-primary) transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 cursor-pointer"
-                      >
-                        <ArrowDownRight className="w-5 h-5" />
-                      </button>
+                  <div className="mt-4 pb-4 border-b border-border transition-colors duration-300">
+                    <div>
+                      <h3 className="font-sans-display font-medium text-xl sm:text-2xl text-(--text-primary)">
+                        {project.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-(--text-muted) mt-0.5">
+                        {project.primaryCategory} · {project.subtitle}
+                      </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed mt-3 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-3 line-clamp-2">
                       {project.shortDescription}
                     </p>
 
@@ -339,7 +319,7 @@ export function ProjectsSection() {
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border border-(--border-subtle) bg-(--bg-surface) text-(--text-secondary)"
+                          className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border border-border bg-card text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -354,7 +334,7 @@ export function ProjectsSection() {
 
         {/* Floating Unseen-Style Inquiry Bridge Pill */}
         <div className="mt-16 sm:mt-24 flex flex-col items-center text-center gap-3">
-          <p className="text-xs sm:text-sm text-(--text-secondary)">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Looking for an AI &amp; engineering partner for your next build?
           </p>
           <button
@@ -368,7 +348,7 @@ export function ProjectsSection() {
               soundEngine.playHover();
             }}
             onMouseLeave={() => setCursorMode('default')}
-            className="inline-flex items-center gap-2.5 rounded-full px-6 py-3 bg-(--pill-bg) text-(--pill-text) hover:bg-(--accent-primary) hover:text-white text-sm font-medium shadow-[0_12px_36px_rgba(139,92,246,0.25)] transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center gap-2.5 rounded-full px-6 py-3 bg-(--pill-bg) text-(--pill-text) hover:bg-ring hover:text-white text-sm font-medium shadow-[0_12px_36px_rgba(139,92,246,0.25)] transition-all duration-300 cursor-pointer"
           >
             <span>{siteConfig.projectsEmail}</span>
             <span aria-hidden="true">↘</span>

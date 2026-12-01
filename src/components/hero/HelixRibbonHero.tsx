@@ -24,6 +24,7 @@ export interface HelixRibbonHeroProps {
   name?: string
   portrait?: string
   portraitAlt?: string
+  portraitNode?: React.ReactNode
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
@@ -110,7 +111,7 @@ const CSS = [
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
   ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
-  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;border-radius:clamp(14px,1.8vw,24px);background:#EFEAF9;box-shadow:0 24px 48px -12px rgba(18,9,33,0.18),0 0 0 1px rgba(124,58,237,0.14),inset 0 1px 0 rgba(255,255,255,0.9)}",
+  ".hrh-port{position:absolute;left:0;top:0;overflow:visible;background:transparent;box-shadow:none}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
@@ -152,6 +153,7 @@ export default function HelixRibbonHero({
   name = "NO FOUND",
   portrait = IMG + "portrait.svg",
   portraitAlt = "NO FOUND brand mark",
+  portraitNode,
   projects = DEFAULT_PROJECTS,
   brand = "NO FOUND®",
   links = DEFAULT_LINKS,
@@ -455,7 +457,7 @@ export default function HelixRibbonHero({
               {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
             </h1>
             <div ref={portRef} className="hrh-port">
-              <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
+              {portraitNode ?? <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />}
             </div>
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
               {letters(name, 0.3)}

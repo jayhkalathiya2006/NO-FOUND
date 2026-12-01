@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useExperience } from '@/context/ExperienceContext';
-import { soundEngine } from '@/lib/audio';
 import { siteConfig } from '@/lib/config';
 
 /**
@@ -504,7 +503,7 @@ export function IntroExperience() {
             </h1>
 
             {/* Subtitle Statement */}
-            <p className="text-[0.96rem] sm:text-[1.06rem] leading-[1.42] text-[#382F4D] max-w-[420px] mb-8 font-normal tracking-[-0.008em] select-none">
+            <p className="text-[0.96rem] sm:text-[1.06rem] leading-[1.42] text-[#382F4D] max-w-105 mb-8 font-normal tracking-[-0.008em] select-none">
               An AI-first innovation company building intelligent technology, digital experiences and what&apos;s next.
             </p>
 
@@ -515,11 +514,9 @@ export function IntroExperience() {
               onMouseEnter={() => {
                 setEnterHover(true);
                 setCursorMode('hide');
-                soundEngine.playHeartbeat();
               }}
               onPointerEnter={() => {
                 setEnterHover(true);
-                soundEngine.playHeartbeat();
               }}
               onMouseLeave={() => {
                 setEnterHover(false);
@@ -529,7 +526,7 @@ export function IntroExperience() {
                 setEnterHover(false);
                 setCursorMode('default');
               }}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 bg-[#0F0C1B] hover:bg-[#1A142E] text-white text-[0.98rem] font-medium tracking-tight shadow-[0_12px_28px_-6px_rgba(15,12,27,0.35)] hover:shadow-[0_16px_36px_-6px_rgba(124,58,237,0.35)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#7C3AED]"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 bg-[#0F0C1B] hover:bg-[#1A142E] text-white text-[0.98rem] font-medium tracking-tight shadow-[0_12px_28px_-6px_rgba(15,12,27,0.35)] hover:shadow-[0_16px_36px_-6px_rgba(124,58,237,0.35)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-chart-1"
             >
               <span className="font-sans-display font-medium">Enter</span>
               <span
@@ -538,21 +535,6 @@ export function IntroExperience() {
               >
                 ↘
               </span>
-            </button>
-
-            {/* Secondary Option: Enter without audio */}
-            <button
-              type="button"
-              onClick={() => triggerEntry(false)}
-              disabled={exiting}
-              onMouseEnter={() => {
-                setCursorMode('hide');
-                soundEngine.playHover();
-              }}
-              onMouseLeave={() => setCursorMode('default')}
-              className="mt-6 text-[0.72rem] uppercase tracking-[0.14em] font-mono-tech text-[#5E5279] hover:text-[#140E22] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
-            >
-              Enter without audio
             </button>
           </div>
         </motion.div>

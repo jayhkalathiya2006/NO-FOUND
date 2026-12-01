@@ -150,26 +150,14 @@ export function ContactSection() {
           <div className="space-y-6 pt-6 border-t border-border">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-(--text-muted) mb-1.5">
-                New Business &amp; Projects
-              </div>
-              <a
-                href={`mailto:${siteConfig.projectsEmail}`}
-                className="inline-flex items-center gap-2 text-base font-medium text-(--text-primary) hover:text-ring transition-colors"
-              >
-                <Mail className="w-4 h-4 text-ring" />
-                <span>{siteConfig.projectsEmail}</span>
-              </a>
-            </div>
-
-            <div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-(--text-muted) mb-1.5">
-                General &amp; AI Lab Inquiries
+                Direct Studio Email &amp; Projects
               </div>
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-ring transition-colors"
+                className="inline-flex items-center gap-2 text-base font-medium text-(--text-primary) hover:text-ring transition-colors"
               >
-                <span>↳ {siteConfig.contactEmail}</span>
+                <Mail className="w-4 h-4 text-ring" />
+                <span>{siteConfig.contactEmail}</span>
               </a>
             </div>
 

@@ -4,29 +4,19 @@ export const siteConfig = {
   tagline:
     'AI Innovation | Digital Experiences | Software Engineering | Creative Technology',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://nofound.ai',
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@nofound.ai',
-  projectsEmail: process.env.NEXT_PUBLIC_PROJECTS_EMAIL || 'projects@nofound.ai',
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'nofound2510@gmail.com',
+  projectsEmail: process.env.NEXT_PUBLIC_PROJECTS_EMAIL || 'nofound2510@gmail.com',
   year: 2026,
   socials: [
     {
-      label: 'GitHub',
-      short: 'GH',
-      href: process.env.NEXT_PUBLIC_SOCIAL_GITHUB || 'https://github.com',
-    },
-    {
-      label: 'X / Twitter',
-      short: 'X',
-      href: process.env.NEXT_PUBLIC_SOCIAL_X || 'https://x.com',
-    },
-    {
       label: 'LinkedIn',
       short: 'LI',
-      href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com',
+      href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/company/no-found007/',
     },
     {
       label: 'Instagram',
       short: 'IG',
-      href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com',
+      href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com/nofound2510?jplx=dDF3YXExemNscWFk',
     },
   ],
 } as const;

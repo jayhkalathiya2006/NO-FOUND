@@ -59,28 +59,28 @@ function getFolderLabel(title: string): string {
 function CategoryVisualBadge({ style }: { style: ServiceCategory['visualStyle'] }) {
   if (style === 'neural') {
     return (
-      <div className="w-12 h-12 rounded-xl border border-(--border-subtle) bg-(--bg-elevated) flex items-center justify-center">
-        <BrainCircuit className="w-5 h-5 text-(--accent-primary)" />
+      <div className="w-12 h-12 rounded-xl border border-border bg-muted flex items-center justify-center">
+        <BrainCircuit className="w-5 h-5 text-ring" />
       </div>
     );
   }
   if (style === 'engineering') {
     return (
-      <div className="w-12 h-12 rounded-xl border border-(--border-subtle) bg-(--bg-elevated) flex items-center justify-center">
-        <Code2 className="w-5 h-5 text-(--accent-primary)" />
+      <div className="w-12 h-12 rounded-xl border border-border bg-muted flex items-center justify-center">
+        <Code2 className="w-5 h-5 text-ring" />
       </div>
     );
   }
   if (style === 'webgl') {
     return (
-      <div className="w-12 h-12 rounded-xl border border-(--border-subtle) bg-(--bg-elevated) flex items-center justify-center">
-        <Sparkles className="w-5 h-5 text-(--accent-primary)" />
+      <div className="w-12 h-12 rounded-xl border border-border bg-muted flex items-center justify-center">
+        <Sparkles className="w-5 h-5 text-ring" />
       </div>
     );
   }
   return (
-    <div className="w-12 h-12 rounded-xl border border-(--border-subtle) bg-(--bg-elevated) flex items-center justify-center">
-      <Workflow className="w-5 h-5 text-(--accent-primary)" />
+    <div className="w-12 h-12 rounded-xl border border-border bg-muted flex items-center justify-center">
+      <Workflow className="w-5 h-5 text-ring" />
     </div>
   );
 }
@@ -125,14 +125,14 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-surface) overflow-x-clip"
+      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-border bg-card overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-(--accent-primary)">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-ring">
                 [ 02 / CAPABILITIES &amp; SERVICES ]
               </span>
               <span className="h-px w-12 bg-(--border-strong)" />
@@ -141,13 +141,13 @@ export function ServicesSection() {
               <span className="font-sans-display font-medium text-[clamp(2.25rem,5.2vw,4.5rem)] text-(--text-primary)">
                 Intelligent{' '}
               </span>
-              <span className="font-serif-display italic font-light text-[clamp(2.4rem,5.6vw,4.85rem)] text-(--accent-primary)">
+              <span className="font-serif-display italic font-light text-[clamp(2.4rem,5.6vw,4.85rem)] text-ring">
                 Engineering
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm sm:text-base text-(--text-secondary) leading-relaxed">
+          <p className="max-w-md text-sm sm:text-base text-muted-foreground leading-relaxed">
             Four interconnected disciplines across 24 specialized capabilities—built
             to take ambitious digital products from experiment to production scale.
           </p>
@@ -170,19 +170,19 @@ export function ServicesSection() {
                 onClick={() => handleSelectCategory(cat)}
                 onMouseEnter={() => soundEngine.playHover()}
                 className={`group text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer ${isSelected
-                  ? 'border-(--accent-primary) bg-(--bg-elevated) shadow-(--card-shadow)'
-                  : 'border-(--border-subtle) bg-(--bg-primary)/55 hover:border-(--border-strong)'
+                  ? 'border-ring bg-muted shadow-(--card-shadow)'
+                  : 'border-border bg-(--bg-primary)/55 hover:border-(--border-strong)'
                   }`}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono-tech text-[11px] tracking-[0.18em] text-(--accent-primary)">
+                  <span className="font-mono-tech text-[11px] tracking-[0.18em] text-ring">
                     {cat.number}
                   </span>
-                  <span className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border border-(--border-subtle) text-(--text-muted)">
+                  <span className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border border-border text-(--text-muted)">
                     {cat.services.length} services
                   </span>
                 </div>
-                <div className="font-sans-display font-semibold text-base sm:text-lg text-(--text-primary) group-hover:text-(--accent-primary) transition-colors">
+                <div className="font-sans-display font-semibold text-base sm:text-lg text-(--text-primary) group-hover:text-ring transition-colors">
                   {cat.name}
                 </div>
                 <div className="text-xs text-(--text-muted) mt-1 line-clamp-1">
@@ -197,13 +197,13 @@ export function ServicesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left: Service Cards Grid for Active Category */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-4 rounded-2xl border border-(--border-subtle) bg-(--bg-elevated) p-5">
+            <div className="flex items-center gap-4 rounded-2xl border border-border bg-muted p-5">
               <CategoryVisualBadge style={activeCategory.visualStyle} />
               <div>
                 <h3 className="font-sans-display font-semibold text-lg text-(--text-primary)">
                   {activeCategory.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-(--text-secondary)">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   {activeCategory.description}
                 </p>
               </div>
@@ -295,28 +295,28 @@ export function ServicesSection() {
 
                       <div
                         className={`mt-3 pt-3 border-t transition-colors duration-300 ${isFocused
-                          ? 'border-(--accent-primary)'
-                          : 'border-(--border-subtle) group-hover:border-(--border-strong)'
+                          ? 'border-ring'
+                          : 'border-border group-hover:border-(--border-strong)'
                           }`}
                       >
                         <div className="flex items-start justify-between gap-2 mb-1">
-                          <h4 className="font-sans-display font-medium text-base text-(--text-primary) group-hover:text-(--accent-primary) transition-colors">
+                          <h4 className="font-sans-display font-medium text-base text-(--text-primary) group-hover:text-ring transition-colors">
                             {srv.title}
                           </h4>
                           <ArrowUpRight
                             className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isFocused
-                              ? 'text-(--accent-primary) translate-x-0.5 -translate-y-0.5'
+                              ? 'text-ring translate-x-0.5 -translate-y-0.5'
                               : 'text-(--text-muted) group-hover:text-(--text-primary)'
                               }`}
                           />
                         </div>
 
-                        <p className="text-xs text-(--text-secondary) leading-relaxed line-clamp-2">
+                        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
                           {srv.summary}
                         </p>
 
                         <div className="mt-3 flex items-center justify-between">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-(--accent-primary)">
+                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-ring">
                             {isFocused ? '● Blueprint Active' : 'Inspect Blueprint'}
                           </span>
                           <button
@@ -325,7 +325,7 @@ export function ServicesSection() {
                               e.stopPropagation();
                               requestServiceQuote(srv.title);
                             }}
-                            className="font-mono-tech text-[10px] uppercase tracking-wider text-(--text-primary) hover:text-(--accent-primary) underline underline-offset-4 cursor-pointer"
+                            className="font-mono-tech text-[10px] uppercase tracking-wider text-(--text-primary) hover:text-ring underline underline-offset-4 cursor-pointer"
                           >
                             Inquire ↘
                           </button>
@@ -339,14 +339,14 @@ export function ServicesSection() {
           </div>
 
           {/* Right: Live Service Blueprint Inspector */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-7 sm:p-9 shadow-(--card-shadow) relative overflow-hidden">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl border border-border bg-card p-7 sm:p-9 shadow-(--card-shadow) relative overflow-hidden">
             <div className="relative z-10 flex items-center justify-between mb-6">
               <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-(--accent-soft)">
                 <Cpu className="w-3.5 h-3.5" />
                 SERVICE BLUEPRINT
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-[#860107]/20 border border-[#860107]/45 text-(--text-primary)">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#860107]" />
+              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-chart-3/20 border border-chart-3/45 text-(--text-primary)">
+                <span className="w-1.5 h-1.5 rounded-full bg-chart-3" />
                 {activeCategory.name}
               </span>
             </div>
@@ -362,14 +362,14 @@ export function ServicesSection() {
                 {selectedService.title}
               </h3>
 
-              <p className="text-sm sm:text-base text-(--text-secondary) leading-relaxed mb-7">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-7">
                 {selectedService.summary}
               </p>
 
               <div className="space-y-5 mb-8">
                 <div>
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-(--text-muted) mb-2.5 flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-(--accent-primary)" />
+                    <Layers className="w-3.5 h-3.5 text-ring" />
                     Core Deliverables
                   </div>
                   <ul className="space-y-2">
@@ -385,11 +385,11 @@ export function ServicesSection() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-(--border-subtle) bg-(--bg-primary)/70 p-4">
+                <div className="rounded-2xl border border-border bg-(--bg-primary)/70 p-4">
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-(--text-muted) mb-1">
                     Architecture Stack
                   </div>
-                  <div className="font-mono-tech text-xs text-(--accent-primary) leading-relaxed">
+                  <div className="font-mono-tech text-xs text-ring leading-relaxed">
                     {selectedService.architecture}
                   </div>
                 </div>
