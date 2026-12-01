@@ -1,51 +1,84 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
 import { labExperiments, type LabExperiment } from '@/data/lab';
+import CollapsingCards, { type CollapsingCardItem } from '@/components/ui/CollapsingCards';
 import { useExperience } from '@/context/ExperienceContext';
 import { soundEngine } from '@/lib/audio';
 
-const LabCosmosCanvas = dynamic(
-  () => import('@/components/webgl/LabCosmosCanvas').then((m) => m.LabCosmosCanvas),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full flex items-center justify-center bg-(--bg-elevated) text-xs font-mono-tech text-(--accent-primary)">
-        INITIALIZING LAB COSMOS...
-      </div>
-    ),
-  }
-);
+const LAB_VISUALS: Record<
+  string,
+  { img: string; gradient: string }
+> = {
+  'gen-ai-synthesis': {
+    img: '/images/lab/01-generative-ai.jpg',
+    gradient: 'radial-gradient(circle at 75% 25%, #7C3AED 0%, #2E1065 50%, #0D0718 100%)',
+  },
+  'computer-vision-mesh': {
+    img: '/images/lab/02-computer-vision.jpg',
+    gradient: 'radial-gradient(circle at 30% 25%, #A855F7 0%, #1E1B4B 52%, #090612 100%)',
+  },
+  'ai-agents-swarm': {
+    img: '/images/lab/03-ai-agents.jpg',
+    gradient: 'radial-gradient(circle at 70% 30%, #6D28D9 0%, #3B0764 50%, #0A0614 100%)',
+  },
+  'image-intelligence': {
+    img: '/images/lab/04-image-intelligence.jpg',
+    gradient: 'radial-gradient(circle at 65% 25%, #860107 0%, #4C1D95 48%, #0E0816 100%)',
+  },
+  'intelligent-automation': {
+    img: '/images/lab/05-intelligent-automation.jpg',
+    gradient: 'radial-gradient(circle at 35% 30%, #10B981 0%, #1E1B4B 52%, #0B0814 100%)',
+  },
+  'experimental-interfaces': {
+    img: '/images/lab/06-experimental-interfaces.jpg',
+    gradient: 'radial-gradient(circle at 75% 25%, #8B5CF6 0%, #312E81 50%, #0A0812 100%)',
+  },
+  '3d-web-technology': {
+    img: '/images/lab/07-3d-web-technology.jpg',
+    gradient: 'radial-gradient(circle at 50% 25%, #7C3AED 0%, #1E1B4B 55%, #080610 100%)',
+  },
+};
 
 export function AILabSection() {
   const [selected, setSelected] = useState<LabExperiment>(labExperiments[0]);
-  const [mountCanvas, setMountCanvas] = useState(false);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const { setCursorMode, requestServiceQuote } = useExperience();
+  const { requestServiceQuote } = useExperience();
 
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) setMountCanvas(entries[0].isIntersecting);
-      },
-      { rootMargin: '280px 0px', threshold: 0 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  const activeIdx = useMemo(() => {
+    const idx = labExperiments.findIndex((e) => e.id === selected.id);
+    return idx >= 0 ? idx + 1 : 1;
+  }, [selected.id]);
+
+  const labCards: CollapsingCardItem[] = useMemo(
+    () =>
+      labExperiments.map((exp, idx) => {
+        const visual = LAB_VISUALS[exp.id] ?? {
+          img: '/images/lab/07-3d-web-technology.jpg',
+          gradient: 'radial-gradient(circle at 50% 25%, #7C3AED 0%, #1E1B4B 55%, #080610 100%)',
+        };
+        return {
+          idx: idx + 1,
+          wordmark: exp.title,
+          title: `${exp.code} — ${exp.title}`,
+          description: exp.description,
+          accent: `${exp.parameters[0].value} · ${exp.parameters[1].value} · ${exp.parameters[2].value}`,
+          img: visual.img,
+          gradient: visual.gradient,
+          ctaLabel: 'Initiate Lab',
+          onCtaClick: () => requestServiceQuote(exp.title),
+        };
+      }),
+    [requestServiceQuote]
+  );
 
   return (
     <section
       id="ai-lab"
-      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-primary) text-(--text-primary) overflow-hidden"
+      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-primary) text-(--text-primary) overflow-x-clip"
     >
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Headline */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
           <div className="lg:col-span-8">
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-(--accent-primary) block mb-4">
               [ 04 / APPLIED R&amp;D LABORATORY ]
@@ -67,111 +100,17 @@ export function AILabSection() {
           </div>
         </div>
 
-        {/* Experimental Split Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left: Interactive 3D Cosmos Stage */}
-          <div
-            ref={stageRef}
-            onMouseEnter={() => setCursorMode('explore')}
-            onMouseLeave={() => setCursorMode('default')}
-            className="lg:col-span-7 relative rounded-2xl border border-(--border-subtle) bg-(--bg-elevated) overflow-hidden min-h-95 sm:min-h-120 shadow-md"
-          >
-            {mountCanvas ? (
-              <LabCosmosCanvas shaderMode={selected.shaderMode} />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-(--bg-elevated)" />
-            )}
-
-            {/* Live HUD Overlay */}
-            <div className="pointer-events-none absolute top-5 left-5 right-5 flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-(--bg-surface)/90 border border-(--border-subtle) font-mono-tech text-[10px] tracking-[0.18em] text-(--text-primary) backdrop-blur-md">
-                {`${selected.code} // ${selected.shaderMode.toUpperCase()} FIELD`}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#860107]/15 border border-[#860107]/30 font-mono-tech text-[10px] tracking-[0.16em] text-(--text-primary) backdrop-blur-md">
-                INTERACTIVE SHADER
-              </span>
-            </div>
-          </div>
-
-          {/* Right: 7 Interactive Lab Modules */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div className="space-y-2">
-              {labExperiments.map((exp) => {
-                const isSelected = exp.id === selected.id;
-                return (
-                  <button
-                    key={exp.id}
-                    type="button"
-                    onClick={() => {
-                      setSelected(exp);
-                      soundEngine.playClick();
-                    }}
-                    onMouseEnter={() => {
-                      setSelected(exp);
-                      soundEngine.playHover();
-                    }}
-                    className={`w-full text-left rounded-xl border px-4 py-3.5 transition-all duration-300 cursor-pointer flex items-center justify-between ${
-                      isSelected
-                        ? 'border-(--accent-primary) bg-(--bg-elevated)'
-                        : 'border-(--border-subtle) bg-(--bg-surface)/80 hover:border-(--border-strong)'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono-tech text-[10px] text-(--accent-primary)">
-                          {exp.code}
-                        </span>
-                        <span className="font-sans-display font-medium text-sm sm:text-base text-(--text-primary)">
-                          {exp.title}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-(--text-muted) mt-0.5">
-                        {exp.domain}
-                      </p>
-                    </div>
-                    <span className="font-mono-tech text-[9.5px] uppercase px-2.5 py-1 rounded-full bg-(--bg-elevated) border border-(--border-subtle) text-(--text-secondary)">
-                      {exp.shaderMode}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Experiment Telemetry Card */}
-            <motion.div
-              key={selected.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-5 space-y-4 shadow-(--card-shadow)"
-            >
-              <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
-                {selected.description}
-              </p>
-
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-(--border-subtle)">
-                {selected.parameters.map((p) => (
-                  <div key={p.label}>
-                    <div className="font-mono-tech text-[9px] uppercase tracking-wider text-(--text-muted)">
-                      {p.label}
-                    </div>
-                    <div className="text-xs font-medium text-(--text-primary) mt-0.5">
-                      {p.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => requestServiceQuote(selected.title)}
-                className="w-full py-2.5 rounded-full bg-(--pill-bg) text-(--pill-text) hover:bg-(--accent-primary) hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Initiate {selected.title} Engagement ↘
-              </button>
-            </motion.div>
-          </div>
-        </div>
+        {/* Collapsing Cards Accordion */}
+        <CollapsingCards
+          cards={labCards}
+          activeIdx={activeIdx}
+          onActiveChange={(idx) => {
+            const target = labExperiments[idx - 1];
+            if (target) setSelected(target);
+          }}
+          onHoverSound={() => soundEngine.playHover()}
+          onClickSound={() => soundEngine.playClick()}
+        />
       </div>
     </section>
   );

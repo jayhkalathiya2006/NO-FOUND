@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="galleryBg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#281647"/>
+      <stop offset="48%" stop-color="#130A24"/>
+      <stop offset="100%" stop-color="#07040D"/>
+    </radialGradient>
+    <radialGradient id="beam" cx="50%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07040D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crystalOrb" cx="38%" cy="32%" r="66%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="22%" stop-color="#DDD6FE" stop-opacity="0.65"/>
+      <stop offset="56%" stop-color="#7C3AED" stop-opacity="0.48"/>
+      <stop offset="86%" stop-color="#1E1038" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.6"/>
+    </radialGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#7C3AED" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#07040D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D1135" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#050308" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#galleryBg)"/>
+  <polygon points="480,0 800,0 980,720 300,720" fill="url(#beam)" filter="url(#blurSoft)"/>
+  <rect x="0" y="510" width="1280" height="210" fill="url(#floorReflect)"/>
+  <ellipse cx="640" cy="520" rx="220" ry="28" fill="#040208" opacity="0.85" filter="url(#blurSoft)"/>
+  <circle cx="640" cy="340" r="240" fill="url(#orbGlow)"/>
+  <circle cx="640" cy="340" r="148" fill="url(#crystalOrb)" stroke="#EDE9FE" stroke-opacity="0.32" stroke-width="1.5"/>
+  <ellipse cx="590" cy="285" rx="44" ry="22" transform="rotate(-28 590 285)" fill="#FFFFFF" opacity="0.65" filter="url(#blurSoft)"/>
+  <circle cx="585" cy="280" r="16" fill="#FFFFFF" opacity="0.72"/>
+  <circle cx="640" cy="340" r="196" fill="none" stroke="#C4B5FD" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="640" cy="340" r="245" fill="none" stroke="#7C3AED" stroke-opacity="0.12" stroke-width="1"/>
+</svg>

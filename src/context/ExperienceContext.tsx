@@ -237,7 +237,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     if (!entered) return;
-    const ids = ['hero', 'about', 'services', 'projects', 'ai-lab', 'process', 'why-us', 'contact'];
+    const ids = ['hero', 'about', 'services', 'projects', 'ai-lab', 'team', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

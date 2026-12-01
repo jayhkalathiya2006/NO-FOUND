@@ -6,13 +6,13 @@ import { siteConfig } from '@/lib/config';
 export function HeroSection() {
   return (
     <HelixRibbonHero
-      screens={3}
+      screens={1.65}
       greeting="Hey, we're"
       name="NO FOUND"
-      portrait="/helix/portrait.svg"
+      portrait="/helix/eyes-card.png"
       portraitAlt={`${siteConfig.brandName} brand mark`}
       brand={siteConfig.brandName}
-      count="( 12 projects )"
+      count=""
       bio="NO FOUND is an AI-first technology and creative innovation studio building intelligent software, WebGL experiences, and enduring digital products."
       scrollHint="Scroll down"
       cta={{ label: 'Start a project', href: '#contact' }}

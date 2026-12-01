@@ -126,37 +126,37 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-primary) overflow-hidden"
+      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-border bg-background overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         <div className="lg:col-span-5 space-y-8">
           <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-(--accent-primary) block mb-4">
-              [ 07 / CONTACT ]
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-ring block mb-4">
+              [ 06 / CONTACT ]
             </span>
             <h2 className="leading-[0.94] tracking-[-0.03em]">
               <span className="block font-sans-display font-medium text-[clamp(2.35rem,5vw,4.35rem)] text-(--text-primary)">
                 LET&apos;S MAKE
               </span>
-              <span className="block font-serif-display italic font-light text-[clamp(2.6rem,5.4vw,4.8rem)] text-(--accent-primary)">
+              <span className="block font-serif-display italic font-light text-[clamp(2.6rem,5.4vw,4.8rem)] text-ring">
                 SOMETHING UNEXPECTED.
               </span>
             </h2>
-            <p className="mt-5 text-base sm:text-lg text-(--text-secondary) leading-relaxed max-w-md">
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md">
               Have an ambitious idea? Let&apos;s turn it into something extraordinary.
             </p>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-(--border-subtle)">
+          <div className="space-y-6 pt-6 border-t border-border">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-(--text-muted) mb-1.5">
                 New Business &amp; Projects
               </div>
               <a
                 href={`mailto:${siteConfig.projectsEmail}`}
-                className="inline-flex items-center gap-2 text-base font-medium text-(--text-primary) hover:text-(--accent-primary) transition-colors"
+                className="inline-flex items-center gap-2 text-base font-medium text-(--text-primary) hover:text-ring transition-colors"
               >
-                <Mail className="w-4 h-4 text-(--accent-primary)" />
+                <Mail className="w-4 h-4 text-ring" />
                 <span>{siteConfig.projectsEmail}</span>
               </a>
             </div>
@@ -167,7 +167,7 @@ export function ContactSection() {
               </div>
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                className="inline-flex items-center gap-2 text-base text-(--text-secondary) hover:text-(--accent-primary) transition-colors"
+                className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-ring transition-colors"
               >
                 <span>↳ {siteConfig.contactEmail}</span>
               </a>
@@ -184,7 +184,7 @@ export function ContactSection() {
                     href={soc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-1.5 rounded-full border border-(--border-subtle) bg-(--bg-surface) text-xs font-mono-tech uppercase tracking-wider text-(--text-secondary) hover:border-(--accent-primary) hover:text-(--text-primary) transition-colors"
+                    className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-mono-tech uppercase tracking-wider text-muted-foreground hover:border-ring hover:text-(--text-primary) transition-colors"
                   >
                     {soc.label}
                   </a>
@@ -194,7 +194,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-10 shadow-(--card-shadow)">
+        <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-(--card-shadow)">
           {submittedRef ? (
             <div
               role="status"
@@ -207,13 +207,13 @@ export function ContactSection() {
               <h3 className="font-serif-display italic text-3xl sm:text-4xl text-(--text-primary)">
                 Transmission Received.
               </h3>
-              <p className="text-sm sm:text-base text-(--text-secondary) max-w-md">
+              <p className="text-sm sm:text-base text-muted-foreground max-w-md">
                 Thank you, {form.fullName}. Your inquiry regarding{' '}
                 <span className="text-(--text-primary) font-medium">
                   {contactService}
                 </span>{' '}
                 has been logged (Reference:{' '}
-                <span className="font-mono-tech text-(--accent-primary)">
+                <span className="font-mono-tech text-ring">
                   {submittedRef}
                 </span>
                 ). We will respond directly via email.
@@ -248,9 +248,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="nf-full-name"
-                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                   >
-                    Full Name <span className="text-[#860107]">*</span>
+                    Full Name <span className="text-chart-3">*</span>
                   </label>
                   <input
                     id="nf-full-name"
@@ -272,9 +272,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="nf-email"
-                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                   >
-                    Email Address <span className="text-[#860107]">*</span>
+                    Email Address <span className="text-chart-3">*</span>
                   </label>
                   <input
                     id="nf-email"
@@ -298,7 +298,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="nf-company"
-                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                   >
                     Company / Organization
                   </label>
@@ -316,9 +316,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="nf-budget"
-                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                   >
-                    Project Budget <span className="text-[#860107]">*</span>
+                    Project Budget <span className="text-chart-3">*</span>
                   </label>
                   <select
                     id="nf-budget"
@@ -344,9 +344,9 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="nf-service"
-                  className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                  className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                 >
-                  Service Required <span className="text-[#860107]">*</span>
+                  Service Required <span className="text-chart-3">*</span>
                 </label>
                 <select
                   id="nf-service"
@@ -371,9 +371,9 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="nf-description"
-                  className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-(--text-secondary) mb-2"
+                  className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2"
                 >
-                  Project Description <span className="text-[#860107]">*</span>
+                  Project Description <span className="text-chart-3">*</span>
                 </label>
                 <textarea
                   id="nf-description"

@@ -1,30 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
   <defs>
-    <radialGradient id="pbg" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#2E1065"/>
-      <stop offset="65%" stop-color="#120921"/>
-      <stop offset="100%" stop-color="#090512"/>
-    </radialGradient>
-    <radialGradient id="eyeL" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#2A2140"/>
-      <stop offset="60%" stop-color="#0E0B19"/>
-      <stop offset="100%" stop-color="#1F1535"/>
-    </radialGradient>
-    <radialGradient id="eyeR" cx="35%" cy="30%" r="70%">
+    <!-- Soft Light Studio Backdrop matching NO FOUND editorial palette -->
+    <radialGradient id="pbg" cx="45%" cy="38%" r="70%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="70%" stop-color="#ECE4FA"/>
-      <stop offset="100%" stop-color="#C6B5EC"/>
+      <stop offset="55%" stop-color="#EFEAF9"/>
+      <stop offset="100%" stop-color="#DFD4F2"/>
     </radialGradient>
+    <!-- Ambient Contact Shadow -->
+    <filter id="orbShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2E1065" flood-opacity="0.22"/>
+    </filter>
+    <filter id="rightContact" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="-10" dy="8" stdDeviation="9" flood-color="#0C081A" flood-opacity="0.38"/>
+    </filter>
+    <!-- Left Smoked Obsidian Lens -->
+    <radialGradient id="eyeL" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#352952"/>
+      <stop offset="32%" stop-color="#1A132B"/>
+      <stop offset="70%" stop-color="#0D0917"/>
+      <stop offset="100%" stop-color="#22183A"/>
+    </radialGradient>
+    <!-- Right Ceramic Alabaster Lens -->
+    <radialGradient id="eyeR" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#FAF8FF"/>
+      <stop offset="78%" stop-color="#E6DCF7"/>
+      <stop offset="100%" stop-color="#C8B6EE"/>
+    </radialGradient>
+    <!-- Radiant Royal Purple Iris -->
+    <radialGradient id="iris" cx="38%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="32%" stop-color="#A855F7"/>
+      <stop offset="72%" stop-color="#7C3AED"/>
+      <stop offset="95%" stop-color="#3B0764"/>
+    </radialGradient>
+    <!-- Glass Specular Sheen -->
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
   </defs>
+
+  <!-- Studio Pearl Background -->
   <rect width="480" height="600" fill="url(#pbg)"/>
-  <g transform="translate(86, 175)">
-    <ellipse cx="105" cy="125" rx="68" ry="86" transform="rotate(-18 105 125)" fill="url(#eyeL)" stroke="#7C3AED" stroke-opacity="0.5" stroke-width="2"/>
-    <circle cx="105" cy="125" r="32" fill="#7C3AED"/>
-    <circle cx="105" cy="125" r="15" fill="#05030A"/>
-    <circle cx="118" cy="112" r="8" fill="#FFFFFF" opacity="0.9"/>
-    <ellipse cx="205" cy="125" rx="76" ry="96" transform="rotate(-10 205 125)" fill="url(#eyeR)" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2"/>
-    <circle cx="205" cy="125" r="36" fill="#7C3AED"/>
-    <circle cx="205" cy="125" r="17" fill="#05030A"/>
-    <circle cx="220" cy="110" r="9" fill="#FFFFFF" opacity="0.95"/>
+
+  <!-- 3D Sentinel Optical Cluster -->
+  <g transform="translate(68, 170)">
+    <!-- Left Obsidian Eye -->
+    <g filter="url(#orbShadow)">
+      <ellipse cx="118" cy="130" rx="74" ry="94" transform="rotate(-18 118 130)" fill="url(#eyeL)" stroke="#C4B5FD" stroke-opacity="0.45" stroke-width="2"/>
+      <path d="M 72 95 C 88 64, 146 58, 172 78 C 154 70, 102 76, 80 102 Z" fill="url(#glassSheen)" opacity="0.55"/>
+      <circle cx="118" cy="130" r="36" fill="#1B0830"/>
+      <circle cx="118" cy="130" r="33" fill="url(#iris)"/>
+      <circle cx="118" cy="130" r="22" fill="none" stroke="#EDE9FE" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="118" cy="130" r="15" fill="#05030A"/>
+      <circle cx="131" cy="116" r="10" fill="#FFFFFF" opacity="0.25"/>
+      <circle cx="131" cy="116" r="6.5" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="105" cy="144" r="3" fill="#C4B5FD" opacity="0.65"/>
+    </g>
+
+    <!-- Right Alabaster Eye -->
+    <g filter="url(#rightContact)">
+      <ellipse cx="228" cy="130" rx="82" ry="104" transform="rotate(-10 228 130)" fill="url(#eyeR)" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2"/>
+      <path d="M 176 90 C 196 58, 266 52, 290 74 C 270 64, 210 70, 186 98 Z" fill="url(#glassSheen)" opacity="0.85"/>
+      <circle cx="228" cy="130" r="41" fill="#1B0830"/>
+      <circle cx="228" cy="130" r="38" fill="url(#iris)"/>
+      <circle cx="228" cy="130" r="26" fill="none" stroke="#EDE9FE" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="228" cy="130" r="17" fill="#05030A"/>
+      <circle cx="243" cy="115" r="11" fill="#FFFFFF" opacity="0.3"/>
+      <circle cx="243" cy="115" r="7" fill="#FFFFFF" opacity="0.98"/>
+      <circle cx="213" cy="146" r="3.5" fill="#DDD6FE" opacity="0.7"/>
+    </g>
   </g>
 </svg>

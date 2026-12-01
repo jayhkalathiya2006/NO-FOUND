@@ -71,8 +71,8 @@ export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(
 export const easeSine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 
 export const PHASE = {
-  bio: [0, 0.06],
-  split: [0.08, 0.36],
+  bio: [0, 0.14],
+  split: [0.02, 0.34],
   helix: [0.02, 0.98],
   calmOut: [0.04, 0.2],
 }
@@ -110,7 +110,7 @@ const CSS = [
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
   ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
-  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#120921}",
+  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;border-radius:clamp(14px,1.8vw,24px);background:#EFEAF9;box-shadow:0 24px 48px -12px rgba(18,9,33,0.18),0 0 0 1px rgba(124,58,237,0.14),inset 0 1px 0 rgba(255,255,255,0.9)}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
@@ -122,7 +122,7 @@ const CSS = [
   ".hrh-nav a:hover{opacity:.7}",
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
-  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
+  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g);padding-bottom:clamp(84px,10vh,108px)}",
   ".hrh-bio{margin:0;max-width:24em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
@@ -134,6 +134,12 @@ const CSS = [
 ].join("\n")
 
 const px = (v: number) => v.toFixed(2) + "px"
+
+const subscribeReduced = (cb: () => void) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+  mq.addEventListener("change", cb)
+  return () => mq.removeEventListener("change", cb)
+}
 
 function prefersReduced() {
   return typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -172,10 +178,9 @@ export default function HelixRibbonHero({
   const footRef = React.useRef(null as HTMLDivElement | null)
   const ribbon = projects.slice(0, 12).reverse()
   const [ready, setReady] = React.useState(false)
-  const [reduced, setReduced] = React.useState(false)
+  const reduced = React.useSyncExternalStore(subscribeReduced, prefersReduced, () => false)
 
   React.useEffect(() => {
-    setReduced(prefersReduced())
     let live = true
     const go = () => live && setReady(true)
     const fonts = typeof document !== "undefined" ? document.fonts : undefined
@@ -222,7 +227,7 @@ export default function HelixRibbonHero({
       L.g = g
 
       const U = Math.max(Math.min(W, H * 1.6), H * 0.62)
-      L.cw = U * 0.4
+      L.cw = U * 0.52
       L.ch = L.cw / 1.5
       L.dTheta = (Math.PI * 2) / HELIX.perTurn
       L.R = L.cw / L.dTheta
@@ -378,7 +383,7 @@ export default function HelixRibbonHero({
       } else goal = target()
       if (reduced) cur = goal
       else {
-        const k = 1 - Math.exp(-dt / (auto ? 40 : 110))
+        const k = 1 - Math.exp(-dt / (auto ? 40 : 32))
         cur += (goal - cur) * k
         if (Math.abs(goal - cur) < 0.00005) cur = goal
       }
@@ -468,9 +473,11 @@ export default function HelixRibbonHero({
         </div>
 
         <div ref={countRef} className="hrh-count">
-          <span className="hrh-fade" style={{ display: "block" }}>
-            {count}
-          </span>
+          {count ? (
+            <span className="hrh-fade" style={{ display: "block" }}>
+              {count}
+            </span>
+          ) : null}
         </div>
 
         <div ref={footRef} className="hrh-foot">

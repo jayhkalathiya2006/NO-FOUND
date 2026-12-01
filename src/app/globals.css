@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-muted: var(--bg-elevated);
+  --color-muted-foreground: var(--text-secondary);
+  --color-border: var(--border-subtle);
+  --color-ring: var(--accent-primary);
+  --color-chart-1: #7C3AED;
+  --color-chart-2: #4C1D95;
+  --color-chart-3: #860107;
+  --color-chart-4: #6D28D9;
+  --color-chart-5: #1E1B4B;
+}
+
 /* ═══════════════════════════════════════════════════════════
    LIGHT MODE (Default)
    Premium studio-white palette with strategic purple accents
@@ -31,6 +47,14 @@ html[data-theme="light"] {
   --hero-grad-to: #860107;
   --card-shadow: 0 16px 48px -12px rgba(18, 9, 33, 0.08);
   --grain-opacity: 0.015;
+  --color-background: #F8F7FC;
+  --color-foreground: #120921;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #120921;
+  --color-muted: #F2EEF9;
+  --color-muted-foreground: #473D60;
+  --color-border: rgba(124, 58, 237, 0.14);
+  --color-ring: #7C3AED;
   color-scheme: light;
 }
 
@@ -63,6 +87,14 @@ html[data-theme="dark"] {
   --hero-grad-to: #7C3AED;
   --card-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.65);
   --grain-opacity: 0.035;
+  --color-background: #0A0812;
+  --color-foreground: #FFFFFF;
+  --color-card: #100D1B;
+  --color-card-foreground: #FFFFFF;
+  --color-muted: #161225;
+  --color-muted-foreground: #B6AECE;
+  --color-border: rgba(221, 214, 254, 0.12);
+  --color-ring: #8B5CF6;
   color-scheme: dark;
 }
 

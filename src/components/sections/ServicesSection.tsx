@@ -169,11 +169,10 @@ export function ServicesSection() {
                 aria-selected={isSelected}
                 onClick={() => handleSelectCategory(cat)}
                 onMouseEnter={() => soundEngine.playHover()}
-                className={`group text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer ${
-                  isSelected
-                    ? 'border-(--accent-primary) bg-(--bg-elevated) shadow-(--card-shadow)'
-                    : 'border-(--border-subtle) bg-(--bg-primary)/55 hover:border-(--border-strong)'
-                }`}
+                className={`group text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer ${isSelected
+                  ? 'border-(--accent-primary) bg-(--bg-elevated) shadow-(--card-shadow)'
+                  : 'border-(--border-subtle) bg-(--bg-primary)/55 hover:border-(--border-strong)'
+                  }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono-tech text-[11px] tracking-[0.18em] text-(--accent-primary)">
@@ -216,7 +215,7 @@ export function ServicesSection() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28 }}
+                transition={{ duration: 0.16 }}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 pt-6"
               >
                 {activeCategory.services.map((srv, idx) => {
@@ -295,22 +294,20 @@ export function ServicesSection() {
                       </div>
 
                       <div
-                        className={`mt-3 pt-3 border-t transition-colors duration-300 ${
-                          isFocused
-                            ? 'border-(--accent-primary)'
-                            : 'border-(--border-subtle) group-hover:border-(--border-strong)'
-                        }`}
+                        className={`mt-3 pt-3 border-t transition-colors duration-300 ${isFocused
+                          ? 'border-(--accent-primary)'
+                          : 'border-(--border-subtle) group-hover:border-(--border-strong)'
+                          }`}
                       >
                         <div className="flex items-start justify-between gap-2 mb-1">
                           <h4 className="font-sans-display font-medium text-base text-(--text-primary) group-hover:text-(--accent-primary) transition-colors">
                             {srv.title}
                           </h4>
                           <ArrowUpRight
-                            className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                              isFocused
-                                ? 'text-(--accent-primary) translate-x-0.5 -translate-y-0.5'
-                                : 'text-(--text-muted) group-hover:text-(--text-primary)'
-                            }`}
+                            className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isFocused
+                              ? 'text-(--accent-primary) translate-x-0.5 -translate-y-0.5'
+                              : 'text-(--text-muted) group-hover:text-(--text-primary)'
+                              }`}
                           />
                         </div>
 
