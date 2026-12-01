@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BrainCircuit,
@@ -12,9 +13,48 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { serviceCategories, type ServiceCategory, type ServiceItem } from '@/data/services';
+import GlassFolder, { type ArtPreset, type ArtRecipe, type FolderFile } from '@/components/ui/GlassFolder';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { useExperience } from '@/context/ExperienceContext';
 import { soundEngine } from '@/lib/audio';
+import {
+  consumeReturnState,
+  restoreScrollPosition,
+  saveReturnState,
+} from '@/lib/returnState';
+
+const SERVICE_VIOLET_MARBLE: ArtRecipe = {
+  style: 'marble',
+  colors: ['#100820', '#2e1065', '#6d28d9', '#a78bfa', '#ede9fe', '#ffffff'],
+  scale: 0.7,
+  warp: 3.1,
+  angle: 0.5,
+  gloss: 0.45,
+  veins: 0.35,
+};
+
+function getServiceFolderArt(hue: ServiceItem['accentHue'], idx: number): ArtPreset | ArtRecipe {
+  if (hue === 'purple') return SERVICE_VIOLET_MARBLE;
+  if (hue === 'crimson') return 'ember';
+  if (hue === 'lavender') return 'glacier';
+  if (idx % 2 === 0) return 'aurora';
+  return 'dusk';
+}
+
+const SHORT_FOLDER_LABELS: Record<string, string> = {
+  'AI-Powered Image Processing': 'AI Image Studio',
+  'Intelligent Workflow Solutions': 'Workflow Systems',
+  'Mobile App Development': 'Mobile Apps',
+  'Frontend Engineering': 'Frontend Craft',
+  'Interactive 3D Websites': 'Interactive 3D',
+  '3D & WebGL Experiences': 'WebGL & Shaders',
+  'Immersive Digital Experiences': 'Immersive Digital',
+  'Digital Transformation': 'Digital Systems',
+};
+
+function getFolderLabel(title: string): string {
+  return SHORT_FOLDER_LABELS[title] ?? title;
+}
 
 function CategoryVisualBadge({ style }: { style: ServiceCategory['visualStyle'] }) {
   if (style === 'neural') {
@@ -47,11 +87,31 @@ function CategoryVisualBadge({ style }: { style: ServiceCategory['visualStyle'] 
 
 
 export function ServicesSection() {
+  const router = useRouter();
   const [activeCategoryId, setActiveCategoryId] = useState<string>(serviceCategories[0].id);
   const [selectedService, setSelectedService] = useState<ServiceItem>(
     serviceCategories[0].services[0]
   );
-  const { requestServiceQuote } = useExperience();
+  const [openFolderId, setOpenFolderId] = useState<string | null>(null);
+  const { requestServiceQuote, theme, setCursorMode } = useExperience();
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      const saved = consumeReturnState('services');
+      if (!saved) return;
+      if (saved.category) {
+        const cat = serviceCategories.find((c) => c.id === saved.category);
+        if (cat) {
+          setActiveCategoryId(cat.id);
+          const srv = cat.services.find((s) => s.id === saved.folderId);
+          if (srv) setSelectedService(srv);
+        }
+      }
+      setOpenFolderId(saved.folderId);
+      restoreScrollPosition(saved.scrollY);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   const activeCategory =
     serviceCategories.find((c) => c.id === activeCategoryId) ?? serviceCategories[0];
@@ -65,7 +125,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-surface) overflow-hidden"
+      className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-surface) overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -157,73 +217,124 @@ export function ServicesSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 pt-6"
               >
                 {activeCategory.services.map((srv, idx) => {
                   const isFocused = selectedService.id === srv.id;
+                  const folderArt = getServiceFolderArt(srv.accentHue, idx);
+                  const folderFiles: FolderFile[] = [
+                    { name: 'Architecture', meta: srv.title, art: folderArt },
+                    ...srv.deliverables.map((del, dIdx) => ({
+                      name: del,
+                      meta: `Spec 0${dIdx + 1}`,
+                    })),
+                  ];
+
                   return (
-                    <div
+                    <article
                       key={srv.id}
-                      role="button"
-                      tabIndex={0}
                       onClick={() => {
                         setSelectedService(srv);
                         soundEngine.playClick();
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setSelectedService(srv);
-                        }
                       }}
                       onMouseEnter={() => {
                         setSelectedService(srv);
                         soundEngine.playHover();
                       }}
-                      className={`group relative overflow-hidden rounded-2xl border p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-42 ${
-                        isFocused
-                          ? 'border-(--border-strong) bg-(--bg-surface) shadow-md -translate-y-0.5'
-                          : 'border-(--border-subtle) bg-(--bg-surface)/90 hover:border-(--border-strong) hover:-translate-y-0.5'
-                      }`}
+                      className="group relative flex flex-col cursor-pointer"
                     >
-                      <div className="relative z-10 flex items-start justify-between gap-2 mb-3">
-                        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-(--text-muted)">
-                          {activeCategory.number}.{String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <ArrowUpRight
-                          className={`w-4 h-4 transition-transform duration-300 ${
-                            isFocused
-                              ? 'text-(--accent-neon) translate-x-0.5 -translate-y-0.5'
-                              : 'text-(--text-muted) group-hover:text-(--text-primary)'
-                          }`}
+                      <div
+                        onMouseEnter={() => setCursorMode('hide')}
+                        onMouseLeave={() => setCursorMode('default')}
+                        className="w-full flex justify-center pt-3 pb-2"
+                      >
+                        <GlassFolder
+                          label={getFolderLabel(srv.title)}
+                          meta={`${activeCategory.number}.${String(idx + 1).padStart(2, '0')} · ${srv.deliverables.length} specs`}
+                          tone={theme === 'dark' ? 'dark' : 'light'}
+                          art={folderArt}
+                          seed={idx + 21}
+                          files={folderFiles}
+                          action="more"
+                          width={310}
+                          open={openFolderId === srv.id}
+                          appear={true}
+                          appearDelay={idx * 60}
+                          onOpenChange={(next) => {
+                            setOpenFolderId(next ? srv.id : null);
+                            if (next) setSelectedService(srv);
+                          }}
+                          onFileSelect={(_file, fileIdx) => {
+                            saveReturnState({
+                              section: 'services',
+                              category: activeCategoryId,
+                              folderId: srv.id,
+                              scrollY: window.scrollY,
+                            });
+                            const fileKey = fileIdx === 0 ? 'architecture' : `spec-${fileIdx}`;
+                            router.push(`/services/${srv.id}?file=${fileKey}`);
+                          }}
+                          onInteractSound={(kind) =>
+                            kind === 'hover' ? soundEngine.playHover() : soundEngine.playClick()
+                          }
+                          menu={[
+                            {
+                              label: 'Open Full Details ↘',
+                              onSelect: () => router.push(`/services/${srv.id}`),
+                            },
+                            {
+                              label: 'Inspect Blueprint',
+                              onSelect: () => setSelectedService(srv),
+                            },
+                            {
+                              label: 'Inquire ↘',
+                              onSelect: () => requestServiceQuote(srv.title),
+                            },
+                          ]}
                         />
                       </div>
 
-                      <div className="relative z-10">
-                        <h4 className="font-sans-display font-medium text-base text-(--text-primary) mb-1.5">
-                          {srv.title}
-                        </h4>
+                      <div
+                        className={`mt-3 pt-3 border-t transition-colors duration-300 ${
+                          isFocused
+                            ? 'border-(--accent-primary)'
+                            : 'border-(--border-subtle) group-hover:border-(--border-strong)'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2 mb-1">
+                          <h4 className="font-sans-display font-medium text-base text-(--text-primary) group-hover:text-(--accent-primary) transition-colors">
+                            {srv.title}
+                          </h4>
+                          <ArrowUpRight
+                            className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
+                              isFocused
+                                ? 'text-(--accent-primary) translate-x-0.5 -translate-y-0.5'
+                                : 'text-(--text-muted) group-hover:text-(--text-primary)'
+                            }`}
+                          />
+                        </div>
+
                         <p className="text-xs text-(--text-secondary) leading-relaxed line-clamp-2">
                           {srv.summary}
                         </p>
-                      </div>
 
-                      <div className="relative z-10 mt-4 pt-3 border-t border-(--border-subtle) flex items-center justify-between">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-(--accent-primary)">
-                          Inspect Details
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            requestServiceQuote(srv.title);
-                          }}
-                          className="font-mono-tech text-[10px] uppercase tracking-wider text-(--text-primary) hover:text-(--accent-neon) underline underline-offset-4 cursor-pointer"
-                        >
-                          Inquire ↘
-                        </button>
+                        <div className="mt-3 flex items-center justify-between">
+                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-(--accent-primary)">
+                            {isFocused ? '● Blueprint Active' : 'Inspect Blueprint'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              requestServiceQuote(srv.title);
+                            }}
+                            className="font-mono-tech text-[10px] uppercase tracking-wider text-(--text-primary) hover:text-(--accent-primary) underline underline-offset-4 cursor-pointer"
+                          >
+                            Inquire ↘
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    </article>
                   );
                 })}
               </motion.div>

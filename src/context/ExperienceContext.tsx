@@ -16,6 +16,28 @@ export type CursorMode = 'default' | 'pointer' | 'drag' | 'hold' | 'view' | 'exp
 export type LegalDoc = 'privacy' | 'terms' | null;
 
 const THEME_EVENT = 'nf-theme-change';
+const ENTERED_EVENT = 'nf-entered-change';
+
+function subscribeEntered(callback: () => void) {
+  window.addEventListener(ENTERED_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(ENTERED_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+
+function getEnteredSnapshot(): boolean {
+  try {
+    return window.sessionStorage.getItem('nf_entered') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function getEnteredServerSnapshot(): boolean {
+  return false;
+}
 
 function subscribeTheme(callback: () => void) {
   window.addEventListener(THEME_EVENT, callback);
@@ -95,7 +117,11 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     getReducedMotionServerSnapshot
   );
 
-  const [entered, setEntered] = useState(false);
+  const entered = useSyncExternalStore(
+    subscribeEntered,
+    getEnteredSnapshot,
+    getEnteredServerSnapshot
+  );
   const [entering, setEntering] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -158,7 +184,10 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       soundEngine.disable();
       setAudioEnabled(false);
     }
-    setEntered(true);
+    try {
+      window.sessionStorage.setItem('nf_entered', '1');
+    } catch {}
+    window.dispatchEvent(new Event(ENTERED_EVENT));
   }, []);
 
   const toggleAudio = useCallback(() => {

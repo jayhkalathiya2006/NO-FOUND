@@ -1,22 +1,57 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { differentiators, processSteps } from '@/data/lab';
+import GlassFolder, { type ArtPreset, type ArtRecipe } from '@/components/ui/GlassFolder';
 import { useExperience } from '@/context/ExperienceContext';
 import { soundEngine } from '@/lib/audio';
+import {
+  consumeReturnState,
+  restoreScrollPosition,
+  saveReturnState,
+} from '@/lib/returnState';
+
+const whyFolderArts: (ArtPreset | ArtRecipe)[] = [
+  {
+    style: 'marble',
+    colors: ['#0c0618', '#2e1065', '#6d28d9', '#a855f7', '#e9d5ff', '#f8f7fc'],
+    scale: 0.7,
+    warp: 3.2,
+    angle: 0.6,
+    gloss: 0.48,
+    veins: 0.4,
+  },
+  'glacier',
+  'aurora',
+  'dusk',
+  'verdant',
+  'ember',
+];
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 export function ProcessAndWhySection() {
-  const { reducedMotion } = useExperience();
+  const router = useRouter();
+  const { reducedMotion, theme, setCursorMode } = useExperience();
   const processContainerRef = useRef<HTMLDivElement | null>(null);
   const progressLineRef = useRef<HTMLDivElement | null>(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [hoveredWhy, setHoveredWhy] = useState<number>(0);
+  const [openFolderId, setOpenFolderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      const saved = consumeReturnState('why-us');
+      if (!saved) return;
+      setOpenFolderId(saved.folderId);
+      restoreScrollPosition(saved.scrollY);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
     if (reducedMotion || !processContainerRef.current) return;
@@ -150,10 +185,10 @@ export function ProcessAndWhySection() {
         </div>
       </section>
 
-      {/* 12. WHY NO FOUND — Interactive Architectural Layout */}
+      {/* 12. WHY NO FOUND — Interactive Glass Folder Architecture */}
       <section
         id="why-us"
-        className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-surface) overflow-hidden"
+        className="relative py-24 sm:py-36 px-5 sm:px-10 lg:px-16 border-t border-(--border-subtle) bg-(--bg-surface) overflow-x-clip"
       >
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
@@ -178,39 +213,74 @@ export function ProcessAndWhySection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 sm:gap-y-16">
             {differentiators.map((diff, idx) => {
-              const active = hoveredWhy === idx;
+              const folderArt = whyFolderArts[idx % whyFolderArts.length];
+              const folderLabel =
+                diff.title === 'Creative Problem-Solving'
+                  ? 'Creative Systems'
+                  : diff.title === 'User-Focused Experiences'
+                  ? 'Human-First UX'
+                  : diff.title;
               return (
                 <div
                   key={diff.index}
-                  onMouseEnter={() => {
-                    setHoveredWhy(idx);
-                    soundEngine.playHover();
-                  }}
-                  className={`group relative rounded-2xl border p-7 sm:p-8 transition-all duration-300 overflow-hidden flex flex-col justify-between min-h-64 ${
-                    active
-                      ? 'border-(--border-strong) bg-(--bg-surface) shadow-(--card-shadow) -translate-y-0.5'
-                      : 'border-(--border-subtle) bg-(--bg-elevated)/70 hover:border-(--border-strong)'
-                  }`}
+                  className="group flex flex-col"
                 >
-                  <div className="relative z-10 flex items-center justify-between mb-8">
-                    <span className="font-mono-tech text-xs text-(--accent-soft)">
-                      [{diff.index}]
-                    </span>
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] px-2.5 py-1 rounded-full border border-(--border-subtle) text-(--text-muted)">
-                      {diff.metricTag}
-                    </span>
+                  <div
+                    onMouseEnter={() => setCursorMode('hide')}
+                    onMouseLeave={() => setCursorMode('default')}
+                    className="w-full flex justify-center pt-4 pb-2"
+                  >
+                    <GlassFolder
+                      label={folderLabel}
+                      tone={theme === 'dark' ? 'dark' : 'light'}
+                      art={folderArt}
+                      seed={idx + 11}
+                      action="add"
+                      width={330}
+                      open={openFolderId === diff.index}
+                      onOpenChange={(next) => setOpenFolderId(next ? diff.index : null)}
+                      appear={true}
+                      appearDelay={idx * 80}
+                      onInteractSound={(kind) =>
+                        kind === 'hover' ? soundEngine.playHover() : soundEngine.playClick()
+                      }
+                      onAdd={(currentFiles) => ({
+                        name: `Spec Note #${currentFiles.length + 1}`,
+                        meta: diff.metricTag,
+                      })}
+                      onFileSelect={(_file, fileIdx) => {
+                        saveReturnState({
+                          section: 'why-us',
+                          folderId: diff.index,
+                          scrollY: window.scrollY,
+                        });
+                        const fileKeys = ['architecture', 'core-principle', 'production-spec'];
+                        const key = fileKeys[fileIdx] ?? 'core-principle';
+                        router.push(`/principles/${diff.index}?file=${key}`);
+                      }}
+                      files={[
+                        { name: diff.metricTag, meta: 'Architecture', art: folderArt },
+                        { name: 'Core Principle', meta: `Pillar ${diff.index}` },
+                        { name: 'Production Spec', meta: 'Verified' },
+                      ]}
+                    />
                   </div>
 
-                  <div className="relative z-10 space-y-2.5">
-                    <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-(--accent-soft)">
-                      {diff.title}
+                  <div className="mt-4 pt-4 border-t border-(--border-subtle) group-hover:border-(--accent-primary) transition-colors duration-300 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-(--accent-soft)">
+                        [{diff.index}] {diff.title}
+                      </span>
+                      <span className="font-mono-tech text-[9.5px] tracking-[0.14em] px-2 py-0.5 rounded-full border border-(--border-subtle) text-(--text-muted)">
+                        {diff.metricTag}
+                      </span>
                     </div>
-                    <h3 className="font-serif-display italic font-light text-2xl sm:text-[1.75rem] leading-[1.12] text-(--text-primary)">
+                    <h3 className="font-serif-display italic font-light text-2xl sm:text-[1.65rem] leading-[1.15] text-(--text-primary)">
                       {diff.headline}
                     </h3>
-                    <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed pt-1">
+                    <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
                       {diff.description}
                     </p>
                   </div>

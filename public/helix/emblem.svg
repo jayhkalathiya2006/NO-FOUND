@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EEF9"/>
+      <stop offset="100%" stop-color="#DDD2F4"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="darkEye" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2A2140"/>
+      <stop offset="65%" stop-color="#0E0B19"/>
+      <stop offset="100%" stop-color="#1F1535"/>
+    </radialGradient>
+    <radialGradient id="lightEye" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#ECE4FA"/>
+      <stop offset="100%" stop-color="#C6B5EC"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="38%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="40%" stop-color="#8B5CF6"/>
+      <stop offset="90%" stop-color="#4C1D95"/>
+      <stop offset="100%" stop-color="#080210"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg)"/>
+  <circle cx="240" cy="290" r="200" fill="url(#aura)"/>
+  <g transform="translate(240, 290) scale(1.65)">
+    <ellipse cx="-38" cy="0" rx="46" ry="58" transform="rotate(-22 -38 0)" fill="url(#darkEye)"/>
+    <circle cx="-38" cy="0" r="22" fill="url(#iris)"/>
+    <circle cx="-38" cy="0" r="10" fill="#05030A"/>
+    <circle cx="-30" cy="-8" r="5" fill="#FFFFFF" opacity="0.95"/>
+    <ellipse cx="32" cy="0" rx="52" ry="65" transform="rotate(-12 32 0)" fill="url(#lightEye)"/>
+    <circle cx="32" cy="0" r="25" fill="url(#iris)"/>
+    <circle cx="32" cy="0" r="11" fill="#05030A"/>
+    <circle cx="42" cy="-9" r="5.5" fill="#FFFFFF" opacity="0.98"/>
+  </g>
+  <text x="36" y="556" font-family="monospace" font-size="16" fill="#473D60" letter-spacing="3">NO FOUND® // STUDIO</text>
+</svg>
