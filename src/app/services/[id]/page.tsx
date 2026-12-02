@@ -78,6 +78,10 @@ export default async function ServiceDetailPage({
         serviceType: match.category.name,
         description: match.service.summary,
         url: pageUrl,
+        areaServed: [
+          { '@type': 'Country', name: 'IN' },
+          { '@type': 'Place', name: 'Worldwide' },
+        ],
         provider: {
           '@type': 'Organization',
           '@id': `${base}/#organization`,

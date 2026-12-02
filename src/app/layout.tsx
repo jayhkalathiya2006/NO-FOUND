@@ -113,11 +113,16 @@ const jsonLd = {
       description:
         'AI-first technology and creative innovation studio building intelligent software, AI-powered applications, WebGL experiences, and custom web and mobile solutions.',
       email: siteConfig.contactEmail,
+      areaServed: [
+        { '@type': 'Country', name: 'IN' },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
       sameAs: siteConfig.socials.map((s) => s.href),
       contactPoint: {
         '@type': 'ContactPoint',
         email: siteConfig.contactEmail,
         contactType: 'customer support',
+        availableLanguage: ['en'],
       },
     },
     {

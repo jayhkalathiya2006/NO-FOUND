@@ -492,7 +492,7 @@ export function IntroExperience() {
             </div>
 
             {/* Brand Wordmark Header: NO FOUND® */}
-            <h1 className="font-sans-display text-[1.75rem] sm:text-[2.1rem] font-bold tracking-[0.03em] text-[#140E22] mb-3 select-none flex items-center justify-center">
+            <p className="font-sans-display text-[1.75rem] sm:text-[2.1rem] font-bold tracking-[0.03em] text-[#140E22] mb-3 select-none flex items-center justify-center">
               <span>{siteConfig.shortName}</span>
               <span
                 className="text-[0.55em] font-bold text-[#140E22] tracking-normal -translate-y-2 ml-0.5"
@@ -500,7 +500,7 @@ export function IntroExperience() {
               >
                 ®
               </span>
-            </h1>
+            </p>
 
             {/* Subtitle Statement */}
             <p className="text-[0.96rem] sm:text-[1.06rem] leading-[1.42] text-[#382F4D] max-w-105 mb-8 font-normal tracking-[-0.008em] select-none">
