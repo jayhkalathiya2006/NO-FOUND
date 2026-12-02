@@ -83,10 +83,7 @@ export default async function ServiceDetailPage({
           { '@type': 'Place', name: 'Worldwide' },
         ],
         provider: {
-          '@type': 'Organization',
           '@id': `${base}/#organization`,
-          name: siteConfig.brandName,
-          url: base,
         },
       },
       {
