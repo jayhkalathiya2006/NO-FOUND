@@ -37,9 +37,17 @@ export async function generateMetadata({
   }
   const title = `${match.service.title} — ${match.category.name}`;
   const canonical = `/services/${id}`;
+  const keywords = [
+    match.service.title,
+    `${match.service.title} Company`,
+    match.category.name,
+    'NO FOUND',
+    'NO FOUND®',
+  ];
   return {
     title,
     description: match.service.summary,
+    keywords,
     alternates: { canonical },
     openGraph: {
       title: `${title} | ${siteConfig.brandName}`,

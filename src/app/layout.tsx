@@ -150,6 +150,36 @@ const jsonLd = {
         '@id': `${siteConfig.siteUrl}/#organization`,
       },
     },
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.siteUrl}/#ceo`,
+      name: 'Jay H Kalathiya',
+      jobTitle: 'CEO',
+      description: 'Leads studio vision, strategic partnerships, and global product direction at NO FOUND.',
+      image: `${siteConfig.siteUrl}/images/team/jay-h-kalathiya-no-found-ceo.jpg`,
+      url: `${siteConfig.siteUrl}/#team`,
+      worksFor: {
+        '@id': `${siteConfig.siteUrl}/#organization`,
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/jay-h-kalathiya-963280396?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      ],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.siteUrl}/#cto`,
+      name: 'Jaimish Diyora',
+      jobTitle: 'CTO',
+      description: 'Architects production AI systems, real-time WebGL engines, and scalable cloud infrastructure.',
+      image: `${siteConfig.siteUrl}/images/team/jaimish-diyora-no-found-cto.jpg`,
+      url: `${siteConfig.siteUrl}/#team`,
+      worksFor: {
+        '@id': `${siteConfig.siteUrl}/#organization`,
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/jaimish-diyora-6514b526b?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      ],
+    },
   ],
 };
 

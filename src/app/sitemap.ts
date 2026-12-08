@@ -15,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 1.0,
+      images: [
+        `${base}/images/team/jay-h-kalathiya-no-found-ceo.jpg`,
+        `${base}/images/team/jaimish-diyora-no-found-cto.jpg`,
+        `${base}/images/logo.jpg`,
+      ],
     },
   ];
 

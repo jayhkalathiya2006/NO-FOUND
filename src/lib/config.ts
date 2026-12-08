@@ -16,7 +16,7 @@ export const siteConfig = {
     {
       label: 'Instagram',
       short: 'IG',
-      href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com/nofound2510?jplx=dDF3YXExemNscWFk',
+      href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com/nofound2510/',
     },
   ],
 } as const;
