@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -406,6 +407,29 @@ export function ServicesSection() {
             </motion.div>
           </div>
         </div>
+
+        {/* Crawlable Directory of All 24 Service Pages */}
+        <nav
+          aria-label="All service capabilities"
+          className="mt-14 pt-10 border-t border-border"
+        >
+          <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-(--text-muted) mb-4">
+            Complete Capabilities Index (24)
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {serviceCategories.flatMap((cat) =>
+              cat.services.map((srv) => (
+                <Link
+                  key={srv.id}
+                  href={`/services/${srv.id}`}
+                  className="px-3 py-1.5 rounded-full border border-border bg-background/60 text-xs text-muted-foreground hover:border-ring hover:text-ring transition-colors"
+                >
+                  {srv.title}
+                </Link>
+              ))
+            )}
+          </div>
+        </nav>
       </div>
     </section>
   );
